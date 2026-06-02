@@ -1,35 +1,28 @@
 #ifndef GAME_H
 #define GAME_H
 
-#include "DungeonBuilder.h"
-#include "Monster.h"
+#include "Player.h"
+#include "Dungeon.h"
 #include <memory>
 
 class Game {
 private:
-    std::vector<std::vector<std::unique_ptr<Room>>> dungeon;
-    int playerX, playerY;
-    int playerHealth;
-    int playerStrength;
-    int playerExperience;
-    int gold;
-    int dungeonWidth, dungeonHeight;
+    Player player;
+    std::unique_ptr<Dungeon> dungeon;
+    bool running;
+    int totalTurns;  // Общее количество ходов в игре
     
-    void printMap() const;  // НОВЫЙ МЕТОД
+    void battle(Monster* monster);
+    void shop();
+    void victory();
+    void gameOver();
     
 public:
     Game();
-    
-    void loadDungeon(std::vector<std::vector<std::unique_ptr<Room>>>&& d);
     void start();
-    void printStatus() const;
-    bool move(char direction);
-    
-private:
-    Room* getCurrentRoom();
-    void fight(Monster* monster);
-    void collectTreasure();
-    bool checkVictory();
+    void mainMenu();
+    void save();
+    void load();
 };
 
 #endif
